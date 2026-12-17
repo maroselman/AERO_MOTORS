@@ -1,0 +1,27 @@
+@model IEnumerable<Car>
+@{
+    ViewData["Title"] = "The Collection";
+}
+<section class="page-hero compact"><div class="kicker">AERO MOTORS / THE COLLECTION</div><h1>CURATED<br><em>MACHINES.</em></h1><p>Exceptional by design. Unforgettable by nature.</p></section>
+<section class="section inventory">
+    <form method="get" class="inventory-tools">
+        <div class="filters">
+            <a class="@(ViewBag.Category == "All" ? "selected" : "")" asp-action="Index">ALL VEHICLES</a>
+            <a class="@(ViewBag.Category == "Supercar" ? "selected" : "")" asp-action="Index" asp-route-category="Supercar">SUPERCARS</a>
+            <a class="@(ViewBag.Category == "Sport" ? "selected" : "")" asp-action="Index" asp-route-category="Sport">SPORT</a>
+            <a class="@(ViewBag.Category == "SUV" ? "selected" : "")" asp-action="Index" asp-route-category="SUV">LUXURY SUV</a>
+        </div>
+        <div class="search-field"><input type="search" name="q" value="@ViewBag.Query" placeholder="Search by model or brand..."><button type="submit">SEARCH ↗</button></div>
+    </form>
+    <div class="car-grid full-grid">
+    @foreach (var car in Model)
+    {
+        <a class="car-card" asp-action="Details" asp-route-id="@car.Id">
+            <div class="car-photo"><img src="@car.ImageUrl" alt="@car.Brand @car.Name"><span>@car.Category.ToUpperInvariant()</span><b>↗</b></div>
+            <div class="car-meta"><div><h3>@car.Name</h3><p>@car.Brand.ToUpperInvariant() · @car.Year</p></div><strong>@car.Price.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</strong></div>
+            <div class="specs"><span>@car.Horsepower</span><span>@car.Acceleration</span><span>@car.Drivetrain</span></div>
+        </a>
+    }
+    </div>
+    @if (!Model.Any()) { <p class="empty-state">No vehicles match your search. Try another model or category.</p> }
+</section>

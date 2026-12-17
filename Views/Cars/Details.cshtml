@@ -1,0 +1,10 @@
+@model Car
+@{
+    ViewData["Title"] = Model.Brand + " " + Model.Name;
+}
+<section class="detail-hero">
+    <div class="detail-image"><img src="@Model.ImageUrl" alt="@Model.Brand @Model.Name"></div>
+    <div class="detail-overlay"></div>
+    <div class="detail-title"><div class="kicker">@Model.Brand.ToUpperInvariant() / @Model.Year / @Model.Category.ToUpperInvariant()</div><h1>@Model.Name.ToUpperInvariant()<span>.</span></h1><p>FROM @Model.Price.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</p><a class="btn btn-red" asp-controller="Contact" asp-action="Index">ENQUIRE ABOUT THIS VEHICLE ↗</a></div>
+</section>
+<section class="detail-content section"><div><div class="kicker">THE DETAILS</div><h2>ENGINEERED<br>TO <em>MOVE YOU.</em></h2><p class="body-copy">@Model.Description</p></div><div class="detail-spec-grid"><div><strong>@Model.Horsepower</strong><span>POWER</span></div><div><strong>@Model.Acceleration</strong><span>0–60 MPH</span></div><div><strong>@Model.Drivetrain</strong><span>DRIVETRAIN</span></div><div><strong>@Model.Year</strong><span>MODEL YEAR</span></div></div></section>
