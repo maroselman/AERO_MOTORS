@@ -1,0 +1,10 @@
+@model IEnumerable<Enquiry>
+@{
+    ViewData["Title"] = "Customer Enquiries";
+    Layout = "_AdminLayout";
+}
+<div class="admin-heading"><div><div class="kicker">CUSTOMER RELATIONS / LEADS</div><h1>ENQUIRIES</h1><p>Review customer requests and update their status.</p></div></div>
+<div class="admin-panel"><table class="admin-table"><thead><tr><th>CUSTOMER</th><th>CONTACT</th><th>VEHICLE / MESSAGE</th><th>RECEIVED</th><th>STATUS</th><th>UPDATE</th></tr></thead><tbody>
+@foreach (var item in Model) { <tr><td><strong>@item.CustomerName</strong></td><td><small>@item.Email</small><small>@item.Phone</small></td><td>@(item.VehicleInterest ?? "Not specified")<small>@item.Message</small></td><td>@item.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</td><td><span class="status @item.Status.ToLowerInvariant()">@item.Status</span></td><td><form asp-action="UpdateEnquiryStatus" asp-route-id="@item.Id" method="post" class="status-form">@Html.AntiForgeryToken()<select name="status"><option selected="@(item.Status == "New")">New</option><option selected="@(item.Status == "Contacted")">Contacted</option><option selected="@(item.Status == "Closed")">Closed</option></select><button type="submit">SAVE</button></form></td></tr> }
+@if (!Model.Any()) { <tr><td colspan="6">No customer enquiries have been received yet.</td></tr> }
+</tbody></table></div>

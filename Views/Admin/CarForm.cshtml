@@ -1,0 +1,28 @@
+@model Car
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Add Vehicle" : "Edit Vehicle";
+    Layout = "_AdminLayout";
+    var editing = Model.Id != 0;
+}
+<div class="admin-heading"><div><div class="kicker">INVENTORY / EDITOR</div><h1>@(editing ? "EDIT VEHICLE" : "ADD VEHICLE")</h1><p>Vehicle information shown in the public collection.</p></div><a class="admin-link" asp-action="Cars">← BACK TO VEHICLES</a></div>
+<div class="admin-panel form-panel"><form asp-action="@(editing ? "EditCar" : "CreateCar")" asp-route-id="@Model.Id" method="post" class="admin-form">
+@Html.AntiForgeryToken()
+<input asp-for="Id" type="hidden">
+<div asp-validation-summary="ModelOnly" class="validation"></div>
+<div class="admin-form-grid">
+<label>MODEL NAME<input asp-for="Name"><span asp-validation-for="Name"></span></label>
+<label>BRAND<input asp-for="Brand"><span asp-validation-for="Brand"></span></label>
+<label>CATEGORY<select asp-for="Category"><option>Sport</option><option>Supercar</option><option>SUV</option></select></label>
+<label>MODEL YEAR<input asp-for="Year" type="number"><span asp-validation-for="Year"></span></label>
+<label>PRICE (USD)<input asp-for="Price" type="number" step="100"><span asp-validation-for="Price"></span></label>
+<label>IMAGE URL<input asp-for="ImageUrl"><span asp-validation-for="ImageUrl"></span></label>
+<label>HORSEPOWER<input asp-for="Horsepower"></label>
+<label>ACCELERATION<input asp-for="Acceleration"></label>
+<label>DRIVETRAIN<input asp-for="Drivetrain"></label>
+<label>CURRENCY<input asp-for="Currency"></label>
+<label class="wide">DESCRIPTION<textarea asp-for="Description" rows="4"></textarea></label>
+<label class="check-label"><input asp-for="IsFeatured"> FEATURE ON HOMEPAGE</label>
+<label class="check-label"><input asp-for="IsAvailable"> AVAILABLE IN COLLECTION</label>
+</div>
+<button class="admin-primary" type="submit">SAVE VEHICLE ↗</button>
+</form></div>

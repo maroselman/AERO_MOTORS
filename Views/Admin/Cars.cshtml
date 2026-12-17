@@ -1,0 +1,10 @@
+@model IEnumerable<Car>
+@{
+    ViewData["Title"] = "Manage Vehicles";
+    Layout = "_AdminLayout";
+}
+<div class="admin-heading"><div><div class="kicker">INVENTORY / VEHICLES</div><h1>VEHICLE MANAGEMENT</h1><p>Add, update or remove vehicles from the public collection.</p></div><a class="admin-primary" asp-action="CreateCar">+ ADD VEHICLE</a></div>
+<div class="admin-panel"><div class="panel-title"><h2>ALL VEHICLES (@Model.Count())</h2></div>
+<table class="admin-table"><thead><tr><th>VEHICLE</th><th>CATEGORY</th><th>PRICE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody>
+@foreach (var car in Model) { <tr><td><div class="vehicle-cell"><img src="@car.ImageUrl" alt=""><div><strong>@car.Brand @car.Name</strong><small>@car.Year</small></div></div></td><td>@car.Category</td><td>@car.Price.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</td><td><span class="status @(car.IsAvailable ? "contacted" : "closed")">@(car.IsAvailable ? "Available" : "Hidden")</span></td><td class="actions"><a asp-action="EditCar" asp-route-id="@car.Id">EDIT</a><form asp-action="DeleteCar" asp-route-id="@car.Id" method="post" onsubmit="return confirm('Delete this vehicle?')">@Html.AntiForgeryToken()<button type="submit">DELETE</button></form></td></tr> }
+</tbody></table></div>
