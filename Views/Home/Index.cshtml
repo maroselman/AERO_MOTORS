@@ -1,0 +1,42 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Beyond The Drive";
+}
+<section class="hero">
+    <div class="hero-shade"></div>
+    <div class="hero-copy">
+        <p class="eyebrow"><i></i> THE ART OF PERFORMANCE / EST. 2026</p>
+        <h1>BEYOND<br><em>THE</em> DRIVE<span>.</span></h1>
+        <p class="hero-sub">A curated world of extraordinary machines.<br>Engineered to move you.</p>
+        <div class="hero-actions"><a class="btn btn-red" asp-controller="Cars" asp-action="Index">EXPLORE COLLECTION <b>↗</b></a><a class="under-link" href="#manifesto">DISCOVER OUR PHILOSOPHY ↓</a></div>
+    </div>
+    <div class="hero-car-label"><span>01 / THE COLLECTION</span><span>PRECISION IN EVERY DETAIL</span></div>
+    <div class="hero-scroll">SCROLL TO EXPLORE <i></i></div>
+</section>
+<section class="manifesto section" id="manifesto">
+    <div class="kicker">01 / OUR PHILOSOPHY</div>
+    <div class="manifesto-main">
+        <p class="eyebrow">NOT JUST A CAR. A STATEMENT.</p>
+        <h2>FOR THOSE WHO<br>FEEL <em>EVERY</em> DETAIL.</h2>
+        <div class="manifesto-bottom"><p>We bring together design, engineering and emotion. Every vehicle in our collection is selected for the way it makes you feel — before the engine even starts.</p><a class="circle-link" asp-controller="Home" asp-action="About">↘</a></div>
+    </div>
+    <div class="manifesto-image"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1500&q=85" alt="Luxury car detail"><span>FORM FOLLOWS FEELING — AERO MOTORS</span></div>
+</section>
+<section class="featured section">
+    <div class="section-head"><div><div class="kicker">02 / THE COLLECTION</div><h2>CURATED <em>MACHINES</em></h2></div><a class="under-link" asp-controller="Cars" asp-action="Index">VIEW ALL VEHICLES ↗</a></div>
+    <div class="car-grid">
+    @foreach (var car in Model.FeaturedCars)
+    {
+        <a class="car-card" asp-controller="Cars" asp-action="Details" asp-route-id="@car.Id">
+            <div class="car-photo"><img src="@car.ImageUrl" alt="@car.Brand @car.Name"><span>@car.Category.ToUpperInvariant()</span><b>↗</b></div>
+            <div class="car-meta"><div><h3>@car.Name</h3><p>@car.Brand.ToUpperInvariant() · @car.Year</p></div><strong>FROM @car.Price.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</strong></div>
+            <div class="specs"><span>@car.Horsepower</span><span>@car.Acceleration</span><span>@car.Drivetrain</span></div>
+        </a>
+    }
+    </div>
+</section>
+<section class="experience-band">
+    <div class="experience-text"><div class="kicker">03 / THE AERO EXPERIENCE</div><h2>YOUR DRIVE.<br><em>YOUR TERMS.</em></h2><p>From your first enquiry to the moment you take the wheel, every detail is considered. Discover a more personal way to find your next car.</p><a class="btn btn-red" asp-controller="Services" asp-action="Index">DISCOVER THE EXPERIENCE ↗</a></div>
+    <div class="experience-photo"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85" alt="Sports car"><span>AERO / PRIVATE COLLECTION</span></div>
+</section>
+<section class="closing section"><div class="kicker">04 / YOUR NEXT CHAPTER</div><h2>LET'S FIND<br>YOUR <em>DRIVE.</em></h2><a class="btn btn-red" asp-controller="Contact" asp-action="Index">START A CONVERSATION ↗</a></section>
