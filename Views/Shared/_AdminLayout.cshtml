@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>@ViewData["Title"] — AERO ADMIN</title><link rel="stylesheet" href="~/css/site.css" asp-append-version="true"></head>
+<body class="admin-body">
+<aside class="admin-sidebar"><a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-symbol">A<span>/</span>M</span><span class="brand-name">AERO <b>ADMIN</b></span></a><div class="sidebar-label">WORKSPACE</div><a class="side-link" asp-controller="Admin" asp-action="Index">▦ <span>Overview</span></a><a class="side-link" asp-controller="Admin" asp-action="Cars">◇ <span>Vehicles</span></a><a class="side-link" asp-controller="Admin" asp-action="Enquiries">✉ <span>Enquiries</span></a><div class="sidebar-bottom"><a class="side-link" asp-controller="Home" asp-action="Index">↗ <span>View Website</span></a><small>DEMO ADMIN PORTAL · 2026</small></div></aside>
+<main class="admin-main">@RenderBody()</main><script src="~/js/site.js" asp-append-version="true"></script>
+</body></html>

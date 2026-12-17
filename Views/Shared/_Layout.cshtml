@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08090b" />
+    <title>@ViewData["Title"] — AERO MOTORS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header class="header">
+    <a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-symbol">A<span>/</span>M</span><span class="brand-name">AERO <b>MOTORS</b></span></a>
+    <nav id="nav">
+        <a asp-controller="Cars" asp-action="Index">COLLECTION</a>
+        <a asp-controller="Services" asp-action="Index">EXPERIENCE</a>
+        <a asp-controller="Home" asp-action="About">OUR STORY</a>
+        <a asp-controller="Contact" asp-action="Index">CONTACT</a>
+    </nav>
+    <div class="header-right"><a class="outline-link" asp-controller="Contact" asp-action="Index">BOOK A VISIT <span>↗</span></a><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button></div>
+</header>
+<main>@RenderBody()</main>
+<footer class="footer">
+    <a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-symbol">A<span>/</span>M</span><span class="brand-name">AERO <b>MOTORS</b></span></a>
+    <p>ENGINEERED FOR THE EXTRAORDINARY.</p>
+    <div><a asp-controller="Admin" asp-action="Index">ADMIN PORTAL ↗</a><span>© 2026 AERO MOTORS</span></div>
+</footer>
+<div class="toast" id="toast">@TempData["AdminMessage"]</div>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
