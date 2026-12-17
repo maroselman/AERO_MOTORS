@@ -1,0 +1,20 @@
+@model Enquiry
+@{
+    ViewData["Title"] = "Contact";
+}
+<section class="page-hero compact"><div class="kicker">AERO MOTORS / CONTACT</div><h1>LET'S FIND<br>YOUR <em>DRIVE.</em></h1><p>Tell us what moves you. Our team will be in touch.</p></section>
+<section class="contact-layout section">
+    <div><div class="kicker">START A CONVERSATION</div><h2>YOUR NEXT<br>CHAPTER <em>AWAITS.</em></h2><p class="body-copy">Leave your details and let us know which vehicle caught your eye. We will follow up to discuss the next step.</p><div class="contact-detail"><span>PRIVATE ENQUIRIES</span><strong>hello@aeromotors.example</strong></div><div class="contact-detail"><span>VISIT BY APPOINTMENT</span><strong>Cairo · Egypt</strong></div></div>
+    <form asp-action="Index" method="post" class="contact-form">
+        @Html.AntiForgeryToken()
+        @if (TempData["Success"] is string message) { <div class="success-message">@message</div> }
+        <div asp-validation-summary="ModelOnly" class="validation"></div>
+        <label asp-for="CustomerName">YOUR NAME<input asp-for="CustomerName" placeholder="Full name"><span asp-validation-for="CustomerName"></span></label>
+        <label asp-for="Email">EMAIL ADDRESS<input asp-for="Email" placeholder="name@example.com"><span asp-validation-for="Email"></span></label>
+        <label asp-for="Phone">PHONE NUMBER<input asp-for="Phone" placeholder="+20 1XX XXX XXXX"><span asp-validation-for="Phone"></span></label>
+        <label asp-for="VehicleInterest">VEHICLE OF INTEREST<select asp-for="VehicleInterest"><option value="">Select a vehicle</option><option>Porsche 911 Carrera</option><option>Lamborghini Huracán EVO</option><option>Mercedes-AMG GT</option><option>Range Rover Sport</option><option>McLaren 720S</option><option>Audi R8 V10</option><option>Not decided yet</option></select></label>
+        <label asp-for="Message">HOW CAN WE HELP?<textarea asp-for="Message" rows="4" placeholder="Tell us a little about what you are looking for..."></textarea></label>
+        <button class="btn btn-red" type="submit">SEND ENQUIRY ↗</button>
+        <p class="small-note">Your enquiry is saved in the project database. This is a portfolio demo, not a live dealership service.</p>
+    </form>
+</section>
