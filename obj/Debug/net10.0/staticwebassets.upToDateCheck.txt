@@ -1,0 +1,4 @@
+wwwroot\css\site.css
+wwwroot\js\site.js
+D:\CARS\AERO_MOTORS_ASP.NET_Full_Project (1)\AERO_MOTORS_ASP.NET\wwwroot\css\site.css
+D:\CARS\AERO_MOTORS_ASP.NET_Full_Project (1)\AERO_MOTORS_ASP.NET\wwwroot\js\site.js
